@@ -1,0 +1,12 @@
+# Example: compact car making a 90° left turn
+
+[vehicle]
+wheelbase = 2.7
+front_overhang = 0.9
+rear_overhang = 0.5
+width = 1.8
+
+[[path]]
+type = "arc"
+radius = 6.0
+angle = 90.0

@@ -1,0 +1,11 @@
+# Example: compact car making a short straight run
+
+[vehicle]
+wheelbase = 2.7
+front_overhang = 0.9
+rear_overhang = 0.5
+width = 1.8
+
+[[path]]
+type = "straight"
+length = 15.0

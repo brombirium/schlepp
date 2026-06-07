@@ -1,0 +1,34 @@
+# Example: truck with semitrailer making a 90° left turn
+
+[vehicle]
+wheelbase = 4.5
+front_overhang = 1.2
+rear_overhang = 0.8
+width = 2.5
+hitch_offset = 1.5
+
+[vehicle.trailer]
+wheelbase = 8.0
+front_overhang = 0.5
+rear_overhang = 1.2
+width = 2.5
+
+[[path]]
+type = "straight"
+length = 10.0
+
+[[path]]
+type = "arc"
+radius = 12.0
+angle = 90.0
+
+[[path]]
+type = "straight"
+length = 10.0
+
+[render]
+ghost_interval = 3.0
+show_axles = true
+show_reference_point = true
+show_axle_traces = true
+show_scale = true

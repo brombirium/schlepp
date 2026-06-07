@@ -1,0 +1,37 @@
+# Example: 12m default bus approaching an intersection, turning 90° left, departing
+[render]
+ghost_interval = 15.0    # metres between ghost vehicle outlines (default: 2.0)
+px_per_m       = 100.0  # pixels per metre in the output SVG (default: 100.0)
+straight_step  = 0.01   # simulation step size along straight segments, metres (default: 0.05)
+arc_step       = 0.1    # simulation step size along arc segments, degrees (default: 0.5)
+show_ghosts   = true   # whether to show ghost vehicle outlines along the path (default: false)
+show_axles           = true  # draw axle lines across each ghost outline
+show_reference_point = true  # draw a dot at the reference point on each ghost
+show_axle_traces     = true  # draw path traces for all non-reference axle centres
+show_scale           = true  # draw a scale bar at the bottom of the SVG
+
+[vehicle]
+wheelbase = 4.1
+front_overhang = 1.8
+rear_overhang = 1.1
+width = 2.55
+hitch_offset = 1.5
+
+[vehicle.trailer]
+wheelbase = 4.0
+front_overhang = 0.5
+rear_overhang = 1.2
+width = 2.55
+
+[[path]]
+type = "straight"
+length = 12.0
+
+[[path]]
+type = "arc"
+radius = 10.0
+angle = 90.0
+
+[[path]]
+type = "straight"
+length = 12.0
