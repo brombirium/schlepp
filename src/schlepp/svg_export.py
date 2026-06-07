@@ -113,6 +113,7 @@ def render_svg(
     vehicle: Vehicle,
     ghost_interval: float = _GHOST_INTERVAL_M,
     px_per_m: float = _PX_PER_M,
+    show_ghosts: bool = True,
     show_axles: bool = False,
     show_reference_point: bool = False,
     show_axle_traces: bool = False,
@@ -202,47 +203,48 @@ def render_svg(
 
     lines.append('  <g id="ghosts">')
 
-    for s in ghosts:
-        # Tractor body outline
-        tp = body_polygon(s.x, s.y, s.heading, vehicle.tractor)
-        lines.append(
-            f'    <path d="{transform_poly(tp)}" '
-            f'fill="none" stroke="#404040" stroke-width="0.03"/>'
-        )
-
-        if show_axles:
-            # Tractor rear axle
-            x1, y1, x2, y2 = _axle_endpoints(s.x, s.y, s.heading, vehicle.tractor.width)
-            lines.append(line_tag(x1, y1, x2, y2, "#404040", "0.04"))
-            # Tractor front axle + centre dot
-            fax, fay = _front_axle(s, vehicle.tractor.wheelbase)
-            x1, y1, x2, y2 = _axle_endpoints(fax, fay, s.heading, vehicle.tractor.width)
-            lines.append(line_tag(x1, y1, x2, y2, _TRACE_COLORS[0], "0.04"))
-            lines.append(f'    <circle cx="{tx(fax):.4f}" cy="{ty(fay):.4f}" r="0.12" fill="{_TRACE_COLORS[0]}" stroke="none"/>')
-
-        if show_reference_point:
+    if show_ghosts:
+        for s in ghosts:
+            # Tractor body outline
+            tp = body_polygon(s.x, s.y, s.heading, vehicle.tractor)
             lines.append(
-                f'    <circle cx="{tx(s.x):.4f}" cy="{ty(s.y):.4f}" r="0.12" '
-                f'fill="#e04000" stroke="none"/>'
-            )
-
-        if vehicle.trailer is not None and s.trailer_x is not None:
-            trp = body_polygon(s.trailer_x, s.trailer_y, s.trailer_heading, vehicle.trailer)
-            lines.append(
-                f'    <path d="{transform_poly(trp)}" '
-                f'fill="none" stroke="#606060" stroke-width="0.03" stroke-dasharray="0.15 0.05"/>'
+                f'    <path d="{transform_poly(tp)}" '
+                f'fill="none" stroke="#404040" stroke-width="0.03"/>'
             )
 
             if show_axles:
-                # Trailer rear axle + centre dot
-                x1, y1, x2, y2 = _axle_endpoints(s.trailer_x, s.trailer_y, s.trailer_heading, vehicle.trailer.width)
-                lines.append(line_tag(x1, y1, x2, y2, _TRACE_COLORS[1], "0.04"))
-                lines.append(f'    <circle cx="{tx(s.trailer_x):.4f}" cy="{ty(s.trailer_y):.4f}" r="0.12" fill="{_TRACE_COLORS[1]}" stroke="none"/>')
-                # Trailer front axle / hitch + centre dot
-                tfx, tfy = _trailer_front(s, vehicle.trailer.wheelbase)
-                x1, y1, x2, y2 = _axle_endpoints(tfx, tfy, s.trailer_heading, vehicle.trailer.width)
-                lines.append(line_tag(x1, y1, x2, y2, _TRACE_COLORS[2], "0.04"))
-                lines.append(f'    <circle cx="{tx(tfx):.4f}" cy="{ty(tfy):.4f}" r="0.12" fill="{_TRACE_COLORS[2]}" stroke="none"/>')
+                # Tractor rear axle
+                x1, y1, x2, y2 = _axle_endpoints(s.x, s.y, s.heading, vehicle.tractor.width)
+                lines.append(line_tag(x1, y1, x2, y2, "#404040", "0.04"))
+                # Tractor front axle + centre dot
+                fax, fay = _front_axle(s, vehicle.tractor.wheelbase)
+                x1, y1, x2, y2 = _axle_endpoints(fax, fay, s.heading, vehicle.tractor.width)
+                lines.append(line_tag(x1, y1, x2, y2, _TRACE_COLORS[0], "0.04"))
+                lines.append(f'    <circle cx="{tx(fax):.4f}" cy="{ty(fay):.4f}" r="0.12" fill="{_TRACE_COLORS[0]}" stroke="none"/>')
+
+            if show_reference_point:
+                lines.append(
+                    f'    <circle cx="{tx(s.x):.4f}" cy="{ty(s.y):.4f}" r="0.12" '
+                    f'fill="#e04000" stroke="none"/>'
+                )
+
+            if vehicle.trailer is not None and s.trailer_x is not None:
+                trp = body_polygon(s.trailer_x, s.trailer_y, s.trailer_heading, vehicle.trailer)
+                lines.append(
+                    f'    <path d="{transform_poly(trp)}" '
+                    f'fill="none" stroke="#606060" stroke-width="0.03" stroke-dasharray="0.15 0.05"/>'
+                )
+
+                if show_axles:
+                    # Trailer rear axle + centre dot
+                    x1, y1, x2, y2 = _axle_endpoints(s.trailer_x, s.trailer_y, s.trailer_heading, vehicle.trailer.width)
+                    lines.append(line_tag(x1, y1, x2, y2, _TRACE_COLORS[1], "0.04"))
+                    lines.append(f'    <circle cx="{tx(s.trailer_x):.4f}" cy="{ty(s.trailer_y):.4f}" r="0.12" fill="{_TRACE_COLORS[1]}" stroke="none"/>')
+                    # Trailer front axle / hitch + centre dot
+                    tfx, tfy = _trailer_front(s, vehicle.trailer.wheelbase)
+                    x1, y1, x2, y2 = _axle_endpoints(tfx, tfy, s.trailer_heading, vehicle.trailer.width)
+                    lines.append(line_tag(x1, y1, x2, y2, _TRACE_COLORS[2], "0.04"))
+                    lines.append(f'    <circle cx="{tx(tfx):.4f}" cy="{ty(tfy):.4f}" r="0.12" fill="{_TRACE_COLORS[2]}" stroke="none"/>')
 
     lines.append("  </g>")
 

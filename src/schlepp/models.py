@@ -47,6 +47,7 @@ class RenderConfig:
     px_per_m: float = 100.0
     straight_step: float = 0.05   # simulation step size along straight segments (metres)
     arc_step: float = 0.5         # simulation step size along arc segments (degrees)
+    show_ghosts: bool = True            # draw ghost vehicle outlines along the path
     show_axles: bool = False            # draw axle lines on ghost outlines
     show_reference_point: bool = False  # draw a dot at the reference point on each ghost
     show_axle_traces: bool = False      # draw path traces for all non-reference axle centres

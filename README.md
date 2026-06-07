@@ -125,7 +125,10 @@ px_per_m       = 100.0  # pixels per metre in the output SVG (default: 100.0)
 straight_step  = 0.05   # step size along straight segments, metres (default: 0.05)
 arc_step       = 0.5    # step size along arc segments, degrees (default: 0.5)
 
-# Optional overlays (all default to false)
+# Ghost outlines (default: true — set to false for a clean envelope-only diagram)
+show_ghosts          = true
+
+# Optional overlays (all default to false; only apply when show_ghosts = true)
 show_axles           = false  # draw axle lines across each ghost outline
 show_reference_point = false  # draw a dot at the reference point on each ghost
 show_axle_traces     = false  # draw path traces for all non-reference axle centres
@@ -137,6 +140,8 @@ show_scale           = false  # draw a 0–5 m scale bar
 `px_per_m` scales the SVG pixel dimensions. At the default of 100, a 20 m wide diagram is rendered as a 2000 px wide SVG. Increase this for higher-resolution exports; decrease it for smaller file sizes.
 
 `straight_step` and `arc_step` control the simulation resolution. Smaller values produce a smoother, more accurate swept envelope at the cost of slightly longer computation. The defaults (`0.05 m` / `0.5°`) are accurate enough for engineering use; coarser values (`0.5 m` / `5°`) are fine for quick previews, and finer values (`0.01 m` / `0.1°`) may be useful for very tight maneuvers or high-resolution exports.
+
+`show_ghosts` controls whether ghost vehicle outlines are drawn at all. Set to `false` for a clean diagram showing only the swept envelope and reference path — useful for presentations or overlaying multiple maneuvers.
 
 `show_scale` draws a horizontal 0–5 m scale bar in the bottom-left corner of the SVG. Tick marks appear at every metre (taller at 0 and 5); labels are placed below each tick. The scale bar is placed within the existing bottom margin (1 m) and so does not increase the SVG height. If the diagram is narrower than 5.9 m it will expand the SVG width just enough to fit the bar — this is rare in practice.
 

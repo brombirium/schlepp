@@ -35,6 +35,7 @@ def main() -> None:
             envelope, states, vehicle,
             ghost_interval=render.ghost_interval,
             px_per_m=render.px_per_m,
+            show_ghosts=render.show_ghosts,
             show_axles=render.show_axles,
             show_reference_point=render.show_reference_point,
             show_axle_traces=render.show_axle_traces,

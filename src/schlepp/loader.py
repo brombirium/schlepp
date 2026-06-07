@@ -70,7 +70,7 @@ def _parse_render(r: dict) -> RenderConfig:
             if v <= 0:
                 raise ValueError(f"'render.{key}' must be positive")
             setattr(cfg, key, v)
-    for key in ("show_axles", "show_reference_point", "show_axle_traces", "show_scale"):
+    for key in ("show_ghosts", "show_axles", "show_reference_point", "show_axle_traces", "show_scale"):
         if key in r:
             v = r[key]
             if not isinstance(v, bool):
